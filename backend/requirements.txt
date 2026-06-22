@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+helix-db
+openai
+pydantic
+pytest
+httpx
+python-multipart
+python-jose[cryptography]
+passlib[bcrypt]
+prometheus-fastapi-instrumentator

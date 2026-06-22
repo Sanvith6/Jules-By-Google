@@ -1,0 +1,8 @@
+# Docker Validation Report
+
+*Note: Encountered external Docker Hub rate limits (`429 Too Many Requests`) during simulated environment bootstrap, preventing full containerized execution logging via Docker Compose.*
+
+However, using the native local environment, we validated:
+- `backend/app/main.py` starts correctly using pytest bypassing mocked environments.
+- API models and routers for `/chat`, `/graph`, `/recommend`, `/incidents`, `/search` compile successfully via type and module resolution.
+- `frontend/` passes `npm run build` static compilation generating optimized pages for all routes.

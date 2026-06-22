@@ -1,0 +1,37 @@
+replicaCount:
+  frontend: 2
+  backend: 2
+
+image:
+  frontend:
+    repository: devops-copilot-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  backend:
+    repository: devops-copilot-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  helixdb:
+    repository: public.ecr.aws/e9p7f2y6/helixdb
+    tag: latest
+    pullPolicy: IfNotPresent
+
+service:
+  frontend:
+    type: LoadBalancer
+    port: 3000
+  backend:
+    type: ClusterIP
+    port: 8000
+  helixdb:
+    type: ClusterIP
+    port: 6969
+
+secrets:
+  openrouterApiKey: "YOUR_OPENROUTER_API_KEY_HERE"
+  openaiApiKey: "YOUR_OPENAI_API_KEY_HERE"
+
+config:
+  llmProvider: "openrouter"
+  openrouterModel: "cohere/north-mini-code:free"
+  openrouterBaseUrl: "https://openrouter.ai/api/v1"

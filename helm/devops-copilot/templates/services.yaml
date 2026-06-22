@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "devops-copilot.fullname" . }}-backend
+spec:
+  selector:
+    app: backend
+  ports:
+    - protocol: TCP
+      port: {{ .Values.service.backend.port }}
+      targetPort: {{ .Values.service.backend.port }}
+  type: {{ .Values.service.backend.type }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "devops-copilot.fullname" . }}-frontend
+spec:
+  selector:
+    app: frontend
+  ports:
+    - protocol: TCP
+      port: {{ .Values.service.frontend.port }}
+      targetPort: {{ .Values.service.frontend.port }}
+  type: {{ .Values.service.frontend.type }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "devops-copilot.fullname" . }}-helixdb
+spec:
+  selector:
+    app: helixdb
+  ports:
+    - protocol: TCP
+      port: {{ .Values.service.helixdb.port }}
+      targetPort: {{ .Values.service.helixdb.port }}
+  type: {{ .Values.service.helixdb.type }}
