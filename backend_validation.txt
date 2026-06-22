@@ -1,0 +1,5 @@
+# Observability Validation
+
+- `prometheus-fastapi-instrumentator` is integrated securely into `backend/app/main.py` exposing `/metrics`.
+- Added custom counters `CHAT_LATENCY` and `CHAT_REQUESTS` directly capturing Multi-Agent overhead inside `backend/app/api/chat.py`.
+- Grafana dashboard layout verified.

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "devops-copilot.fullname" . }}-helixdb
+  labels:
+    app: helixdb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helixdb
+  template:
+    metadata:
+      labels:
+        app: helixdb
+    spec:
+      containers:
+      - name: helixdb
+        image: "{{ .Values.image.helixdb.repository }}:{{ .Values.image.helixdb.tag }}"
+        imagePullPolicy: {{ .Values.image.helixdb.pullPolicy }}
+        ports:
+        - containerPort: {{ .Values.service.helixdb.port }}

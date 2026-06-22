@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "devops-copilot.fullname" . }}-backend
+  labels:
+    app: backend
+spec:
+  replicas: {{ .Values.replicaCount.backend }}
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: "{{ .Values.image.backend.repository }}:{{ .Values.image.backend.tag }}"
+        imagePullPolicy: {{ .Values.image.backend.pullPolicy }}
+        ports:
+        - containerPort: {{ .Values.service.backend.port }}
+        env:
+        - name: HELIX_URL
+          value: "http://{{ include "devops-copilot.fullname" . }}-helixdb:{{ .Values.service.helixdb.port }}"
+        - name: LLM_PROVIDER
+          value: {{ .Values.config.llmProvider | quote }}
+        - name: OPENROUTER_MODEL
+          value: {{ .Values.config.openrouterModel | quote }}
+        - name: OPENROUTER_BASE_URL
+          value: {{ .Values.config.openrouterBaseUrl | quote }}
+        - name: OPENROUTER_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "devops-copilot.fullname" . }}-secrets
+              key: openrouter-api-key

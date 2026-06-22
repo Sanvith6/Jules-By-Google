@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels:
+    app: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: devops-copilot-backend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        env:
+        - name: HELIX_URL
+          value: "http://helix-db-service:6969"
+        - name: LLM_PROVIDER
+          value: "openrouter"
+        - name: OPENROUTER_MODEL
+          value: "cohere/north-mini-code:free"
+        - name: OPENROUTER_BASE_URL
+          value: "https://openrouter.ai/api/v1"
+        - name: OPENROUTER_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: copilot-secrets
+              key: openrouter-api-key
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helix-db
+  labels:
+    app: helix-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helix-db
+  template:
+    metadata:
+      labels:
+        app: helix-db
+    spec:
+      containers:
+      - name: helix-db
+        image: public.ecr.aws/e9p7f2y6/helixdb:latest
+        ports:
+        - containerPort: 6969
